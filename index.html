@@ -3,19 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nama Project — Tim Kolaborasi</title>
+    <title>Kebun Binatang — Jelajahi Dunia Satwa</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- ============ NAVBAR ============ -->
+    <!-- ============ NAVBAR / TAB ============ -->
     <header class="navbar">
       <div class="navbar-container">
-        <a href="#" class="navbar-logo">NamaProject</a>
+        <a href="#" class="navbar-logo">KebunBinatang</a>
 
         <button
           class="navbar-toggle"
           id="navbar-toggle"
           aria-label="Toggle menu"
+          aria-expanded="false"
         >
           <span class="navbar-toggle-bar"></span>
           <span class="navbar-toggle-bar"></span>
@@ -23,10 +24,14 @@
         </button>
 
         <nav class="navbar-menu" id="navbar-menu">
-          <a href="#home" class="navbar-link">Home</a>
-          <a href="#about" class="navbar-link">About</a>
-          <a href="#features" class="navbar-link">Features</a>
-          <a href="#contact" class="navbar-link">Contact</a>
+          <a href="#home" class="navbar-link is-active" data-filter="semua"
+            >Semua</a
+          >
+          <a href="#mamalia" class="navbar-link" data-filter="mamalia"
+            >Mamalia</a
+          >
+          <a href="#burung" class="navbar-link" data-filter="burung">Burung</a>
+          <a href="#reptil" class="navbar-link" data-filter="reptil">Reptil</a>
         </nav>
       </div>
     </header>
@@ -35,95 +40,91 @@
       <!-- ============ HERO ============ -->
       <section class="hero" id="home">
         <div class="hero-container">
-          <h1 class="hero-title">Judul Hero yang Keren</h1>
+          <h1 class="hero-title">Selamat Datang di Kebun Binatang</h1>
           <p class="hero-subtitle">
-            Deskripsi singkat tentang project atau produk kamu di sini.
+            Jelajahi berbagai satwa menarik dari seluruh penjuru dunia. Kenali
+            nama dan keunikan mereka.
           </p>
-          <div class="hero-actions">
-            <a href="#features" class="btn btn-primary">Get Started</a>
-            <a href="#about" class="btn btn-outline">Learn More</a>
-          </div>
+          <a href="#animals" class="btn btn-primary">Lihat Hewan</a>
         </div>
       </section>
 
-      <!-- ============ ABOUT ============ -->
-      <section class="about" id="about">
+      <!-- ============ DAFTAR HEWAN ============ -->
+      <section class="animals" id="animals">
         <div class="section-container">
-          <h2 class="section-title">About</h2>
+          <h2 class="section-title">Daftar Hewan</h2>
           <p class="section-description">
-            Penjelasan tentang project ini. Bisa diisi teks apa aja.
+            Pilih kategori di tab atas untuk menyaring hewan berdasarkan
+            jenisnya.
           </p>
-        </div>
-      </section>
 
-      <!-- ============ FEATURES ============ -->
-      <section class="features" id="features">
-        <div class="section-container">
-          <h2 class="section-title">Features</h2>
-          <p class="section-description">Fitur-fitur unggulan project ini.</p>
+          <div class="animal-grid" id="animal-grid">
+            <article class="animal-card" data-category="mamalia">
+              <h3 class="animal-name">Harimau Sumatera</h3>
+              <p class="animal-desc">
+                Kucing besar endemik Sumatera dengan loreng khas dan tubuh yang
+                kuat.
+              </p>
+            </article>
 
-          <div class="features-grid">
-            <article class="card">
-              <h3 class="card-title">Feature 1</h3>
-              <p class="card-text">Deskripsi feature pertama.</p>
+            <article class="animal-card" data-category="mamalia">
+              <h3 class="animal-name">Gajah Sumatra</h3>
+              <p class="animal-desc">
+                Gajah terkecil di dunia, hidup berkelompok di hutan tropis
+                Sumatra.
+              </p>
             </article>
-            <article class="card">
-              <h3 class="card-title">Feature 2</h3>
-              <p class="card-text">Deskripsi feature kedua.</p>
+
+            <article class="animal-card" data-category="mamalia">
+              <h3 class="animal-name">Orangutan</h3>
+              <p class="animal-desc">
+                Primata cerdas yang hidup di pepohonan dan dikenal sangat
+                sosial.
+              </p>
             </article>
-            <article class="card">
-              <h3 class="card-title">Feature 3</h3>
-              <p class="card-text">Deskripsi feature ketiga.</p>
+
+            <article class="animal-card" data-category="burung">
+              <h3 class="animal-name">Cendrawasih</h3>
+              <p class="animal-desc">
+                Burung surga dengan bulu warna-warni yang memukau saat menari.
+              </p>
+            </article>
+
+            <article class="animal-card" data-category="burung">
+              <h3 class="animal-name">Elang Jawa</h3>
+              <p class="animal-desc">
+                Burung pemangsa endemik Jawa yang menjadi simbol kekuatan.
+              </p>
+            </article>
+
+            <article class="animal-card" data-category="burung">
+              <h3 class="animal-name">Kakaktua</h3>
+              <p class="animal-desc">
+                Burung cerdas dengan paruh kuat dan suara yang nyaring.
+              </p>
+            </article>
+
+            <article class="animal-card" data-category="reptil">
+              <h3 class="animal-name">Komodo</h3>
+              <p class="animal-desc">
+                Kadal raksasa endemik Indonesia, predator puncak di habitatnya.
+              </p>
+            </article>
+
+            <article class="animal-card" data-category="reptil">
+              <h3 class="animal-name">Ular Kobra</h3>
+              <p class="animal-desc">
+                Ular berbisa dengan kemampuan mengembangkan leher saat terancam.
+              </p>
+            </article>
+
+            <article class="animal-card" data-category="reptil">
+              <h3 class="animal-name">Kura-kura Raksasa</h3>
+              <p class="animal-desc">
+                Reptil berumur panjang dengan cangkang keras sebagai pelindung.
+              </p>
             </article>
           </div>
-        </div>
-      </section>
-
-      <!-- ============ CONTACT ============ -->
-      <section class="contact" id="contact">
-        <div class="section-container">
-          <h2 class="section-title">Contact</h2>
-          <p class="section-description">Hubungi kami lewat form di bawah.</p>
-
-          <form class="contact-form" id="contact-form">
-            <div class="form-group">
-              <label for="name" class="form-label">Nama</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                class="form-input"
-                placeholder="Nama kamu"
-                required
-              />
-            </div>
-            <div class="form-group">
-              <label for="email" class="form-label">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                class="form-input"
-                placeholder="email@contoh.com"
-                required
-              />
-            </div>
-            <div class="form-group">
-              <label for="message" class="form-label">Pesan</label>
-              <textarea
-                id="message"
-                name="message"
-                class="form-input form-textarea"
-                rows="5"
-                placeholder="Tulis pesan..."
-                required
-              ></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" id="btn-submit">
-              Kirim
-            </button>
-            <p class="form-feedback" id="form-feedback"></p>
-          </form>
         </div>
       </section>
     </main>
@@ -131,10 +132,12 @@
     <!-- ============ FOOTER ============ -->
     <footer class="footer">
       <div class="footer-container">
-        <p class="footer-text">&copy; 2025 NamaProject. All rights reserved.</p>
+        <p class="footer-text">
+          &copy; 2025 KebunBinatang. All rights reserved.
+        </p>
       </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="yohan.js"></script>
   </body>
 </html>
