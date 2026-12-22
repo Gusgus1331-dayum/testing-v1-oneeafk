@@ -3,17 +3,18 @@
 
   const navbarToggle = document.getElementById('navbar-toggle');
   const navbarMenu = document.getElementById('navbar-menu');
-  const navbarLinks = Array.from(document.querySelectorAll('.navbar-link'));
+  const filterTabs = Array.from(
+    document.querySelectorAll('.navbar-link[data-filter]')
+  );
+  const animalGrid = document.getElementById('animal-grid');
+  const animalCards = Array.from(
+    document.querySelectorAll('#animal-grid .animal-card')
+  );
 
-  const contactForm = document.getElementById('contact-form');
-  const nameInput = document.getElementById('name');
-  const emailInput = document.getElementById('email');
-  const messageInput = document.getElementById('message');
-  const submitButton = document.getElementById('btn-submit');
-  const formFeedback = document.getElementById('form-feedback');
-
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+  /**
+   * Mengatur buka/tutup menu navigasi mobile via classList.
+   * @param {boolean|undefined} forceOpen
+   */
   const setMenuState = (forceOpen) => {
     if (!navbarToggle || !navbarMenu) return;
 
@@ -27,20 +28,43 @@
     navbarToggle.setAttribute('aria-expanded', String(shouldOpen));
   };
 
+  /**
+   * Menandai tab navigasi yang aktif menggunakan classList.
+   * @param {HTMLElement} activeTab
+   */
+  const setActiveTab = (activeTab) => {
+    filterTabs.forEach((tab) => {
+      const isSelected = tab === activeTab;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-current', isSelected ? 'page' : 'false');
+    });
+  };
+
+  /**
+   * Menyaring daftar hewan berdasarkan nilai data-category.
+   * @param {string} category
+   */
+  const filterAnimals = (category) => {
+    const normalized = (category || 'semua').trim().toLowerCase();
+
+    animalCards.forEach((card) => {
+      const cardCategory = (card.dataset.category || '').trim().toLowerCase();
+      const shouldShow =
+        normalized === 'semua' ||
+        normalized === 'all' ||
+        cardCategory === normalized;
+
+      card.classList.toggle('is-hidden', !shouldShow);
+      card.hidden = !shouldShow;
+    });
+  };
+
   if (navbarToggle && navbarMenu) {
     navbarToggle.setAttribute('aria-expanded', 'false');
 
     navbarToggle.addEventListener('click', (event) => {
       event.stopPropagation();
       setMenuState();
-    });
-
-    navbarLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        if (navbarMenu.classList.contains('is-open')) {
-          setMenuState(false);
-        }
-      });
     });
 
     document.addEventListener('click', (event) => {
@@ -67,91 +91,24 @@
     });
   }
 
-  const showFeedback = (type, message) => {
-    if (!formFeedback) return;
+  if (filterTabs.length > 0 && animalGrid && animalCards.length > 0) {
+    const initialActive =
+      filterTabs.find((tab) => tab.classList.contains('is-active')) ||
+      filterTabs[0];
 
-    formFeedback.textContent = message;
-    formFeedback.classList.remove('is-success', 'is-error');
-    formFeedback.classList.add(
-      'is-visible',
-      type === 'success' ? 'is-success' : 'is-error'
-    );
-  };
+    setActiveTab(initialActive);
+    filterAnimals(initialActive.dataset.filter || 'semua');
 
-  const resetFeedback = () => {
-    if (!formFeedback) return;
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selectedCategory = tab.dataset.filter || 'semua';
+        setActiveTab(tab);
+        filterAnimals(selectedCategory);
 
-    formFeedback.textContent = '';
-    formFeedback.classList.remove('is-visible', 'is-success', 'is-error');
-  };
-
-  const validateContactForm = () => {
-    const nama = nameInput ? nameInput.value.trim() : '';
-    const email = emailInput ? emailInput.value.trim() : '';
-    const pesan = messageInput ? messageInput.value.trim() : '';
-
-    if (nama.length < 2) {
-      return {
-        valid: false,
-        message: 'Nama minimal terdiri dari 2 karakter.',
-        focusEl: nameInput ?? undefined,
-      };
-    }
-
-    if (!EMAIL_REGEX.test(email)) {
-      return {
-        valid: false,
-        message: 'Masukkan alamat email yang valid (contoh: nama@domain.com).',
-        focusEl: emailInput ?? undefined,
-      };
-    }
-
-    if (pesan.length < 5) {
-      return {
-        valid: false,
-        message: 'Pesan minimal terdiri dari 5 karakter.',
-        focusEl: messageInput ?? undefined,
-      };
-    }
-
-    return { valid: true, message: '' };
-  };
-
-  if (contactForm) {
-    [nameInput, emailInput, messageInput].forEach((field) => {
-      if (!field) return;
-      field.addEventListener('input', () => {
-        if (formFeedback && formFeedback.classList.contains('is-error')) {
-          resetFeedback();
+        if (navbarMenu && navbarMenu.classList.contains('is-open')) {
+          setMenuState(false);
         }
       });
-    });
-
-    contactForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const check = validateContactForm();
-      if (!check.valid) {
-        showFeedback('error', check.message);
-        if (check.focusEl) {
-          check.focusEl.focus();
-        }
-        return;
-      }
-
-      if (submitButton) {
-        submitButton.disabled = true;
-      }
-
-      showFeedback(
-        'success',
-        'Pesan berhasil divalidasi dan siap dikirim. Terima kasih!'
-      );
-      contactForm.reset();
-
-      if (submitButton) {
-        submitButton.disabled = false;
-      }
     });
   }
 })();
